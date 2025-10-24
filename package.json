@@ -1,0 +1,60 @@
+{
+  "name": "husn-muslim-desktop",
+  "version": "2.0.0",
+  "description": "حصن المسلم - تطبيق سطح المكتب الشامل للأذكار والأدعية",
+  "main": "main.js",
+  "author": "Your Name",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --watch",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win --x64",
+    "build:mac": "electron-builder --mac --x64",
+    "build:linux": "electron-builder --linux --x64",
+    "pack": "electron-packager . husn-muslim --platform=darwin,win32,linux --arch=x64 --out=dist --overwrite",
+    "clean": "rm -rf dist build"
+  },
+  "build": {
+    "appId": "com.husnmuslim.app",
+    "productName": "حصن المسلم",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "build/icon.ico"
+    },
+    "mac": {
+      "target": ["dmg", "zip"],
+      "icon": "build/icon.icns",
+      "category": "public.app-category.lifestyle"
+    },
+    "linux": {
+      "target": ["AppImage", "deb", "rpm"],
+      "icon": "build/icon.png",
+      "category": "Utility"
+    }
+  },
+  "devDependencies": {
+    "electron": "^26.0.0",
+    "electron-builder": "^24.0.0",
+    "electron-packager": "^17.1.0"
+  },
+  "keywords": [
+    "islam",
+    "quran",
+    "azkar",
+    "muslim",
+    "prayer",
+    "dua",
+    "arabic"
+  ]
+}
